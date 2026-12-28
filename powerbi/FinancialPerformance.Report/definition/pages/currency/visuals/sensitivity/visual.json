@@ -1,0 +1,230 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "sensitivity",
+  "position": {
+    "x": 24,
+    "y": 118,
+    "z": 4000,
+    "height": 140,
+    "width": 740,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CurrencySensitivity"
+                    }
+                  },
+                  "Property": "Treatment"
+                }
+              },
+              "queryRef": "CurrencySensitivity.Treatment",
+              "nativeQueryRef": "Treatment",
+              "displayName": "Treatment"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CurrencySensitivity"
+                    }
+                  },
+                  "Property": "Actual profit"
+                }
+              },
+              "queryRef": "CurrencySensitivity.Actual profit",
+              "nativeQueryRef": "Actual profit",
+              "displayName": "Actual profit"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CurrencySensitivity"
+                    }
+                  },
+                  "Property": "Budget profit"
+                }
+              },
+              "queryRef": "CurrencySensitivity.Budget profit",
+              "nativeQueryRef": "Budget profit",
+              "displayName": "Budget profit"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CurrencySensitivity"
+                    }
+                  },
+                  "Property": "Revenue variance"
+                }
+              },
+              "queryRef": "CurrencySensitivity.Revenue variance",
+              "nativeQueryRef": "Revenue variance",
+              "displayName": "Revenue var."
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CurrencySensitivity"
+                    }
+                  },
+                  "Property": "Expense variance"
+                }
+              },
+              "queryRef": "CurrencySensitivity.Expense variance",
+              "nativeQueryRef": "Expense variance",
+              "displayName": "Expense var."
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CurrencySensitivity"
+                    }
+                  },
+                  "Property": "Profit variance"
+                }
+              },
+              "queryRef": "CurrencySensitivity.Profit variance",
+              "nativeQueryRef": "Profit variance",
+              "displayName": "Profit var."
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CurrencySensitivity"
+                    }
+                  },
+                  "Property": "Profit variance %"
+                }
+              },
+              "queryRef": "CurrencySensitivity.Profit variance %",
+              "nativeQueryRef": "Profit variance %",
+              "displayName": "Profit %"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "CurrencySensitivity"
+                  }
+                },
+                "Property": "Treatment"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'FY2011 result under three currency treatments'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'FY2011 result under three currency treatments'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

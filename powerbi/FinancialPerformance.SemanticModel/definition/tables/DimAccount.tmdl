@@ -1,0 +1,62 @@
+/// Posting-level accounts under Net Income. The profit sign comes from the source operators.
+table DimAccount
+
+	column AccountKey
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: AccountKey
+
+	column AccountCode
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: AccountCode
+
+	column Account
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Account
+
+	column 'Account group'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Account group
+
+	column 'Statement section'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Statement section
+		sortByColumn: SectionOrder
+
+	column SectionOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: SectionOrder
+
+	column ProfitSign
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: ProfitSign
+
+	column 'Favourable when'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Favourable when
+
+	partition DimAccount = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, SqlDatabase),
+				    Data = Source{[Schema = "fin", Item = "DimAccount"]}[Data],
+				    Renamed = Table.RenameColumns(Data, {{"AccountName", "Account"}, {"AccountGroup", "Account group"}, {"StatementSection", "Statement section"}, {"FavourableDirection", "Favourable when"}})
+				in
+				    Renamed

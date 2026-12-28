@@ -1,0 +1,226 @@
+// Exports the figures compared with SQL Server in scripts/reconcile.py.
+// Run it, then copy the whole result table to validation/powerbi_export.tsv.
+DEFINE
+    TABLE CheckItems =
+        DATATABLE ( "Item", STRING, {
+            { "actual_revenue" },
+            { "budget_revenue" },
+            { "actual_gross_profit" },
+            { "budget_gross_profit" },
+            { "actual_expenses" },
+            { "budget_expenses" },
+            { "actual_operating_profit" },
+            { "budget_operating_profit" },
+            { "net_income" },
+            { "gross_margin" },
+            { "operating_margin" },
+            { "budget_gross_margin" },
+            { "budget_operating_margin" },
+            { "revenue_variance" },
+            { "revenue_variance_pct" },
+            { "gross_profit_variance" },
+            { "gross_profit_variance_pct" },
+            { "expense_variance" },
+            { "expense_variance_pct" },
+            { "operating_profit_variance" },
+            { "operating_profit_variance_pct" },
+            { "profit_impact" },
+            { "revenue_impact" },
+            { "cost_impact" },
+            { "expense_impact" },
+            { "months_below_budget" },
+            { "adjustment_expenses" },
+            { "adjustment_other" },
+            { "adjustment_net" },
+            { "fy2013_operating_profit" },
+            { "base_projection" },
+            { "optimistic_projection" },
+            { "pessimistic_projection" },
+            { "ytd_actual_revenue" },
+            { "ytd_budget_revenue" },
+            { "ytd_variance_revenue" },
+            { "prior_revenue" },
+            { "yoy_change_revenue" },
+            { "yoy_pct_revenue" },
+            { "lfl_pct_revenue" },
+            { "ytd_actual_expenses" },
+            { "ytd_budget_expenses" },
+            { "ytd_variance_expenses" },
+            { "prior_expenses" },
+            { "yoy_change_expenses" },
+            { "yoy_pct_expenses" },
+            { "lfl_pct_expenses" },
+            { "ytd_actual_operating_profit" },
+            { "ytd_budget_operating_profit" },
+            { "ytd_variance_operating_profit" },
+            { "prior_operating_profit" },
+            { "yoy_change_operating_profit" },
+            { "yoy_pct_operating_profit" },
+            { "lfl_pct_operating_profit" }
+        } )
+    TABLE LineItems =
+        DATATABLE ( "Item", STRING, {
+            { "line_actual" },
+            { "line_budget" },
+            { "line_variance" },
+            { "line_variance_pct" },
+            { "line_pct_of_revenue" }
+        } )
+    MEASURE _Measures[CheckValue] =
+        VAR Result =
+            SWITCH (
+                SELECTEDVALUE ( CheckItems[Item] ),
+                "actual_revenue", [Actual Revenue],
+                "budget_revenue", [Budget Revenue],
+                "actual_gross_profit", [Actual Gross Profit],
+                "budget_gross_profit", [Budget Gross Profit],
+                "actual_expenses", [Actual Expenses],
+                "budget_expenses", [Budget Expenses],
+                "actual_operating_profit", [Actual Operating Profit],
+                "budget_operating_profit", [Budget Operating Profit],
+                "net_income", [Net Income],
+                "gross_margin", [Gross Margin],
+                "operating_margin", [Operating Margin],
+                "budget_gross_margin", [Budget Gross Margin],
+                "budget_operating_margin", [Budget Operating Margin],
+                "revenue_variance", [Revenue Variance],
+                "revenue_variance_pct", [Revenue Variance %],
+                "gross_profit_variance", [Gross Profit Variance],
+                "gross_profit_variance_pct", [Gross Profit Variance %],
+                "expense_variance", [Expense Variance],
+                "expense_variance_pct", [Expense Variance %],
+                "operating_profit_variance", [Operating Profit Variance],
+                "operating_profit_variance_pct", [Operating Profit Variance %],
+                "profit_impact", [Profit Impact],
+                "revenue_impact", [Revenue Impact],
+                "cost_impact", [Cost of Sales Impact],
+                "expense_impact", [Expense Impact],
+                "months_below_budget", [Months Below Budget],
+                "adjustment_expenses", [Adjustment Expenses],
+                "adjustment_other", [Adjustment Other Income],
+                "adjustment_net", [Adjustment Net Income],
+                "fy2013_operating_profit", [FY2013 Operating Profit],
+                "base_projection", [Base Projection],
+                "optimistic_projection", [Optimistic Projection],
+                "pessimistic_projection", [Pessimistic Projection],
+                "ytd_actual_revenue", [YTD Actual Revenue],
+                "ytd_budget_revenue", [YTD Budget Revenue],
+                "ytd_variance_revenue", [YTD Revenue Variance],
+                "prior_revenue", [Prior Year Revenue],
+                "yoy_change_revenue", [Revenue YoY Change],
+                "yoy_pct_revenue", [Revenue YoY %],
+                "lfl_pct_revenue", [Revenue LFL %],
+                "ytd_actual_expenses", [YTD Actual Expenses],
+                "ytd_budget_expenses", [YTD Budget Expenses],
+                "ytd_variance_expenses", [YTD Expenses Variance],
+                "prior_expenses", [Prior Year Expenses],
+                "yoy_change_expenses", [Expenses YoY Change],
+                "yoy_pct_expenses", [Expenses YoY %],
+                "lfl_pct_expenses", [Expenses LFL %],
+                "ytd_actual_operating_profit", [YTD Actual Operating Profit],
+                "ytd_budget_operating_profit", [YTD Budget Operating Profit],
+                "ytd_variance_operating_profit", [YTD Operating Profit Variance],
+                "prior_operating_profit", [Prior Year Operating Profit],
+                "yoy_change_operating_profit", [Operating Profit YoY Change],
+                "yoy_pct_operating_profit", [Operating Profit YoY %],
+                "lfl_pct_operating_profit", [Operating Profit LFL %]
+            )
+        RETURN
+            IF ( ISBLANK ( Result ), "", FORMAT ( Result, "0.0000000000", "en-US" ) )
+    MEASURE _Measures[LineValue] =
+        VAR Result =
+            SWITCH (
+                SELECTEDVALUE ( LineItems[Item] ),
+                "line_actual", [Line Actual],
+                "line_budget", [Line Budget],
+                "line_variance", [Line Variance],
+                "line_variance_pct", [Line Variance %],
+                "line_pct_of_revenue", [Line % of Revenue]
+            )
+        RETURN
+            IF ( ISBLANK ( Result ), "", FORMAT ( Result, "0.0000000000", "en-US" ) )
+
+EVALUATE
+UNION (
+    SELECTCOLUMNS (
+        CROSSJOIN ( VALUES ( ReportingBasis[BasisKey] ), CheckItems ),
+        "Basis", ReportingBasis[BasisKey],
+        "Selection", "all",
+        "Key", "-",
+        "Item", CheckItems[Item],
+        "Value", [CheckValue]
+    ),
+    SELECTCOLUMNS (
+        CROSSJOIN ( VALUES ( ReportingBasis[BasisKey] ), FILTER ( VALUES ( DimPeriod[FinancialYearNumber] ), DimPeriod[FinancialYearNumber] <= 2013 ), CheckItems ),
+        "Basis", ReportingBasis[BasisKey],
+        "Selection", "year",
+        "Key", DimPeriod[FinancialYearNumber] & "",
+        "Item", CheckItems[Item],
+        "Value", [CheckValue]
+    ),
+    SELECTCOLUMNS (
+        CROSSJOIN ( VALUES ( ReportingBasis[BasisKey] ), VALUES ( DimPeriod[PeriodKey] ), CheckItems ),
+        "Basis", ReportingBasis[BasisKey],
+        "Selection", "month",
+        "Key", DimPeriod[PeriodKey] & "",
+        "Item", CheckItems[Item],
+        "Value", [CheckValue]
+    ),
+    SELECTCOLUMNS (
+        CROSSJOIN ( VALUES ( ReportingBasis[BasisKey] ), VALUES ( DimOrganization[Organisation] ), CheckItems ),
+        "Basis", ReportingBasis[BasisKey],
+        "Selection", "organisation",
+        "Key", DimOrganization[Organisation],
+        "Item", CheckItems[Item],
+        "Value", [CheckValue]
+    ),
+    SELECTCOLUMNS (
+        CROSSJOIN ( VALUES ( ReportingBasis[BasisKey] ), FILTER ( VALUES ( DimPeriod[FinancialYearNumber] ), DimPeriod[FinancialYearNumber] <= 2013 ), VALUES ( DimOrganization[Organisation] ), CheckItems ),
+        "Basis", ReportingBasis[BasisKey],
+        "Selection", "year_organisation",
+        "Key", DimPeriod[FinancialYearNumber] & "|" & DimOrganization[Organisation],
+        "Item", CheckItems[Item],
+        "Value", [CheckValue]
+    ),
+    SELECTCOLUMNS (
+        CROSSJOIN ( VALUES ( ReportingBasis[BasisKey] ), FILTER ( VALUES ( DimPeriod[FinancialYearNumber] ), DimPeriod[FinancialYearNumber] <= 2013 ), VALUES ( DimDepartment[Department] ), CheckItems ),
+        "Basis", ReportingBasis[BasisKey],
+        "Selection", "year_department",
+        "Key", DimPeriod[FinancialYearNumber] & "|" & DimDepartment[Department],
+        "Item", CheckItems[Item],
+        "Value", [CheckValue]
+    ),
+    SELECTCOLUMNS (
+        CROSSJOIN ( VALUES ( ReportingBasis[BasisKey] ), FILTER ( VALUES ( DimPeriod[FinancialYearNumber] ), DimPeriod[FinancialYearNumber] <= 2013 ), VALUES ( DimOrganization[Organisation] ), VALUES ( DimDepartment[Department] ), CheckItems ),
+        "Basis", ReportingBasis[BasisKey],
+        "Selection", "year_organisation_department",
+        "Key", DimPeriod[FinancialYearNumber] & "|" & DimOrganization[Organisation] & "|" & DimDepartment[Department],
+        "Item", CheckItems[Item],
+        "Value", [CheckValue]
+    ),
+    SELECTCOLUMNS (
+        CROSSJOIN ( VALUES ( ReportingBasis[BasisKey] ), FILTER ( VALUES ( DimPeriod[FinancialYearNumber] ), DimPeriod[FinancialYearNumber] <= 2013 ), VALUES ( DimAccount[Account] ), CheckItems ),
+        "Basis", ReportingBasis[BasisKey],
+        "Selection", "year_account",
+        "Key", DimPeriod[FinancialYearNumber] & "|" & DimAccount[Account],
+        "Item", CheckItems[Item],
+        "Value", [CheckValue]
+    ),
+    SELECTCOLUMNS (
+        CROSSJOIN ( VALUES ( ReportingBasis[BasisKey] ), FILTER ( VALUES ( DimPeriod[FinancialYearNumber] ), DimPeriod[FinancialYearNumber] <= 2013 ), VALUES ( StatementLine[Line] ), LineItems ),
+        "Basis", ReportingBasis[BasisKey],
+        "Selection", "year_line",
+        "Key", DimPeriod[FinancialYearNumber] & "|" & StatementLine[Line],
+        "Item", LineItems[Item],
+        "Value", [LineValue]
+    ),
+    SELECTCOLUMNS (
+        CROSSJOIN ( VALUES ( ReportingBasis[BasisKey] ), FILTER ( VALUES ( DimPeriod[FinancialYearNumber] ), DimPeriod[FinancialYearNumber] <= 2013 ), VALUES ( DimOrganization[Organisation] ), VALUES ( StatementLine[Line] ), LineItems ),
+        "Basis", ReportingBasis[BasisKey],
+        "Selection", "year_organisation_line",
+        "Key", DimPeriod[FinancialYearNumber] & "|" & DimOrganization[Organisation] & "|" & StatementLine[Line],
+        "Item", LineItems[Item],
+        "Value", [LineValue]
+    )
+)
+ORDER BY [Basis], [Selection], [Key], [Item]

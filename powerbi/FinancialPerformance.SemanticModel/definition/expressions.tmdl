@@ -1,0 +1,6 @@
+/// SQL Server that holds the restored AdventureWorksDW2022 database.
+expression SqlServer = "localhost" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+/// Database name.
+expression SqlDatabase = "AdventureWorksDW2022" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+

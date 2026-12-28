@@ -1,0 +1,26 @@
+/// Switch between estimated USD and stored source values. Not related to other tables.
+table ReportingBasis
+
+	column BasisKey
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: BasisKey
+
+	column 'Reporting basis'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Reporting basis
+		sortByColumn: BasisKey
+
+	partition ReportingBasis = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, SqlDatabase),
+				    Data = Source{[Schema = "fin", Item = "ReportingBasis"]}[Data],
+				    Renamed = Table.RenameColumns(Data, {{"BasisName", "Reporting basis"}})
+				in
+				    Renamed

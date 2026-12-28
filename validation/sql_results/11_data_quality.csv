@@ -1,0 +1,14 @@
+CheckName,Result
+01 FactFinance rows,39409
+02 P&L rows used in reporting,29846
+03 Balance sheet and statistical rows left out,9563
+04 Rows on parent accounts,0
+05 Rows on parent organisations,0
+"06 Rows on Corporate, the parent department",8567
+07 Duplicate posting keys,0
+08 Zero amounts,18
+09 Forecast rows,0
+10 Budget cells without an actual,0
+11 Operating actual cells without a budget,216
+12 Revenue rows outside Research and Development,0
+13 Months with a budget,12

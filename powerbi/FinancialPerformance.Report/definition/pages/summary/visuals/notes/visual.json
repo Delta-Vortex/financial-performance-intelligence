@@ -1,0 +1,174 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "notes",
+  "position": {
+    "x": 776,
+    "y": 200,
+    "z": 16000,
+    "height": 484,
+    "width": 480,
+    "tabOrder": 16000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Key findings (estimated USD)",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "11pt",
+                      "color": "#1B2733"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Budget missed. FY2011 operating profit was $5.48M against a budget of $6.95M, 21% short.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10pt",
+                      "color": "#1B2733"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Revenue is the main cause. Net revenue was 9.6% below budget and missed it in every month. Lower gross profit explains 88% of the profit shortfall, higher expenses 12%.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10pt",
+                      "color": "#1B2733"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Southwest had the largest shortfall, $0.50M or 34% of the total.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10pt",
+                      "color": "#1B2733"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Profitability has weakened since. The operating margin rose to 28.3% in FY2012 and fell to 25.0% in FY2013.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10pt",
+                      "color": "#1B2733"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Profit growth in FY2013 came from the new units outside North America. In the six North American divisions, revenue grew 7.6% but expenses grew 13.8%, so their operating profit fell 4.0%.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10pt",
+                      "color": "#1B2733"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Southeast has made an operating loss for two years in a row.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10pt",
+                      "color": "#1B2733"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Priorities",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "11pt",
+                      "color": "#1B2733"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "1. Review the sales plan and forecasting method, starting with Southwest. 2. Set an expense limit linked to revenue in North America. 3. Decide on a recovery plan for Southeast.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10pt",
+                      "color": "#1B2733"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "These notes describe all data and do not change with the filters.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10pt",
+                      "color": "#1B2733"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Key findings (estimated USD) Budget missed. FY2011 operating profit was $5.48M against a budget of $6.95M, 21% short. Revenue is the main cause. Net revenue was 9.6% below budget and missed it in every month. Lower gross profit explains 88% of the profit shortfall, higher expenses 12%. Southwest had the largest shortfall, $0.50M or 34% of the total. Profitability has weakened since. The operating margin rose to 28.3% in FY2012 and fell to 25.0% in FY2013. Profit growth in FY2013 came from the new units outside North America. In the six North American divisions, revenue grew 7.6% but expenses grew 13.8%, so their operating profit fell 4.0%. Southeast has made an operating loss for two years in a row. Priorities 1. Review the sales plan and forecasting method, starting with Southwest. 2. Set an expense limit linked to revenue in North America. 3. Decide on a recovery plan for Southeast. These notes describe all data and do not change with the filters.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

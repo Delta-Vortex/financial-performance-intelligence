@@ -1,0 +1,16 @@
+Organisation,Currency,Scenario,Amounts,AmountsWithDecimals
+Australia,AUD,Actual,989,978
+Canada,CAD,Actual,3086,3029
+Canada,CAD,Budget,812,0
+France,EUR,Actual,3770,3731
+Germany,EUR,Actual,1827,1806
+Central,USD,Actual,2144,0
+Central,USD,Budget,566,0
+Northeast,USD,Actual,3082,0
+Northeast,USD,Budget,806,0
+Northwest,USD,Actual,2141,0
+Northwest,USD,Budget,567,0
+Southeast,USD,Actual,5743,0
+Southeast,USD,Budget,1526,0
+Southwest,USD,Actual,2149,0
+Southwest,USD,Budget,569,0

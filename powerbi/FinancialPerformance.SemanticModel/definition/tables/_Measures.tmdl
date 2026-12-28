@@ -1,0 +1,715 @@
+/// All report measures.
+table _Measures
+
+	/// 1 = estimated USD, 2 = stored values. Estimated USD is used unless exactly one other basis is selected.
+	measure 'Basis Key' = SELECTEDVALUE ( ReportingBasis[BasisKey], 1 )
+		formatString: 0
+		isHidden
+		displayFolder: 0 Base
+
+	/// Unsigned source amount in the selected basis.
+	measure 'Amount' = IF ( [Basis Key] = 2, SUM ( FactFinance[AmountStored] ), SUM ( FactFinance[AmountUsd] ) )
+		formatString: #,0
+		isHidden
+		displayFolder: 0 Base
+
+	/// Amount with the sign of its effect on profit.
+	measure 'Signed Amount' =
+			IF (
+			    [Basis Key] = 2,
+			    SUMX ( FactFinance, FactFinance[AmountStored] * FactFinance[ProfitSign] ),
+			    SUMX ( FactFinance, FactFinance[AmountUsd] * FactFinance[ProfitSign] )
+			)
+		formatString: #,0
+		isHidden
+		displayFolder: 0 Base
+
+	/// Actual effect on profit. Year-end adjustment batches are reported separately.
+	measure 'Actual Signed' = CALCULATE ( [Signed Amount], KEEPFILTERS ( FactFinance[Scenario] = "Actual" ), KEEPFILTERS ( FactFinance[PostingType] = "Monthly posting" ) )
+		formatString: #,0
+		isHidden
+		displayFolder: 0 Base
+
+	/// Actual net revenue: gross sales less returns and discounts. Blank by department, because all revenue is booked in one department.
+	measure 'Actual Revenue' = IF ( NOT ISFILTERED ( DimDepartment[Department] ), CALCULATE ( [Actual Signed], KEEPFILTERS ( DimAccount[SectionOrder] <= 2 ) ) )
+		formatString: #,0
+		displayFolder: 1 Revenue
+
+	/// Actual net revenue less cost of sales.
+	measure 'Actual Gross Profit' = IF ( NOT ISFILTERED ( DimDepartment[Department] ), CALCULATE ( [Actual Signed], KEEPFILTERS ( DimAccount[SectionOrder] <= 3 ) ) )
+		formatString: #,0
+		displayFolder: 3 Profitability
+
+	/// Actual operating expenses as a positive amount.
+	measure 'Actual Expenses' = CALCULATE ( [Amount], KEEPFILTERS ( FactFinance[Scenario] = "Actual" ), KEEPFILTERS ( FactFinance[PostingType] = "Monthly posting" ), KEEPFILTERS ( DimAccount[SectionOrder] = 4 ) )
+		formatString: #,0
+		displayFolder: 2 Expenses
+
+	/// Actual gross profit less operating expenses.
+	measure 'Actual Operating Profit' = IF ( NOT ISFILTERED ( DimDepartment[Department] ), CALCULATE ( [Actual Signed], KEEPFILTERS ( DimAccount[SectionOrder] <= 4 ) ) )
+		formatString: #,0
+		displayFolder: 3 Profitability
+
+	/// Budget effect on profit. Year-end adjustment batches are reported separately.
+	measure 'Budget Signed' = CALCULATE ( [Signed Amount], KEEPFILTERS ( FactFinance[Scenario] = "Budget" ), KEEPFILTERS ( FactFinance[PostingType] = "Monthly posting" ) )
+		formatString: #,0
+		isHidden
+		displayFolder: 0 Base
+
+	/// Budget net revenue: gross sales less returns and discounts. Blank by department, because all revenue is booked in one department.
+	measure 'Budget Revenue' = IF ( NOT ISFILTERED ( DimDepartment[Department] ), CALCULATE ( [Budget Signed], KEEPFILTERS ( DimAccount[SectionOrder] <= 2 ) ) )
+		formatString: #,0
+		displayFolder: 1 Revenue
+
+	/// Budget net revenue less cost of sales.
+	measure 'Budget Gross Profit' = IF ( NOT ISFILTERED ( DimDepartment[Department] ), CALCULATE ( [Budget Signed], KEEPFILTERS ( DimAccount[SectionOrder] <= 3 ) ) )
+		formatString: #,0
+		displayFolder: 3 Profitability
+
+	/// Budget operating expenses as a positive amount.
+	measure 'Budget Expenses' = CALCULATE ( [Amount], KEEPFILTERS ( FactFinance[Scenario] = "Budget" ), KEEPFILTERS ( FactFinance[PostingType] = "Monthly posting" ), KEEPFILTERS ( DimAccount[SectionOrder] = 4 ) )
+		formatString: #,0
+		displayFolder: 2 Expenses
+
+	/// Budget gross profit less operating expenses.
+	measure 'Budget Operating Profit' = IF ( NOT ISFILTERED ( DimDepartment[Department] ), CALCULATE ( [Budget Signed], KEEPFILTERS ( DimAccount[SectionOrder] <= 4 ) ) )
+		formatString: #,0
+		displayFolder: 3 Profitability
+
+	/// Operating profit plus other income and expense, less taxes. Actuals only, because these lines have no budget.
+	measure 'Net Income' = IF ( NOT ISFILTERED ( DimDepartment[Department] ), [Actual Signed] )
+		formatString: #,0
+		displayFolder: 3 Profitability
+
+	/// Actual gross profit divided by actual net revenue.
+	measure 'Gross Margin' = DIVIDE ( [Actual Gross Profit], [Actual Revenue] )
+		formatString: 0.0%
+		displayFolder: 3 Profitability
+
+	/// Actual operating profit divided by actual net revenue.
+	measure 'Operating Margin' = DIVIDE ( [Actual Operating Profit], [Actual Revenue] )
+		formatString: 0.0%
+		displayFolder: 3 Profitability
+
+	/// Budgeted gross profit divided by budgeted net revenue.
+	measure 'Budget Gross Margin' = DIVIDE ( [Budget Gross Profit], [Budget Revenue] )
+		formatString: 0.0%
+		displayFolder: 3 Profitability
+
+	/// Budgeted operating profit divided by budgeted net revenue.
+	measure 'Budget Operating Margin' = DIVIDE ( [Budget Operating Profit], [Budget Revenue] )
+		formatString: 0.0%
+		displayFolder: 3 Profitability
+
+	/// Actual less budget, only for months with a budget.
+	measure 'Revenue Variance' =
+			VAR BudgetValue = [Budget Revenue]
+			VAR ActualValue = CALCULATE ( [Actual Revenue], KEEPFILTERS ( DimPeriod[HasBudget] = 1 ) )
+			RETURN
+			    IF ( NOT ISBLANK ( BudgetValue ), ActualValue - BudgetValue )
+		formatString: +#,0;-#,0;0
+		displayFolder: 1 Revenue
+
+	/// Variance divided by budget.
+	measure 'Revenue Variance %' = DIVIDE ( [Revenue Variance], [Budget Revenue] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 1 Revenue
+
+	/// Actual less budget, only for months with a budget.
+	measure 'Gross Profit Variance' =
+			VAR BudgetValue = [Budget Gross Profit]
+			VAR ActualValue = CALCULATE ( [Actual Gross Profit], KEEPFILTERS ( DimPeriod[HasBudget] = 1 ) )
+			RETURN
+			    IF ( NOT ISBLANK ( BudgetValue ), ActualValue - BudgetValue )
+		formatString: +#,0;-#,0;0
+		displayFolder: 4 Budget variance
+
+	/// Variance divided by budget.
+	measure 'Gross Profit Variance %' = DIVIDE ( [Gross Profit Variance], [Budget Gross Profit] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 4 Budget variance
+
+	/// Actual less budget, only for months with a budget. A positive value is unfavourable.
+	measure 'Expense Variance' =
+			VAR BudgetValue = [Budget Expenses]
+			VAR ActualValue = CALCULATE ( [Actual Expenses], KEEPFILTERS ( DimPeriod[HasBudget] = 1 ) )
+			RETURN
+			    IF ( NOT ISBLANK ( BudgetValue ), ActualValue - BudgetValue )
+		formatString: +#,0;-#,0;0
+		displayFolder: 2 Expenses
+
+	/// Variance divided by budget.
+	measure 'Expense Variance %' = DIVIDE ( [Expense Variance], [Budget Expenses] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 2 Expenses
+
+	/// Actual less budget, only for months with a budget.
+	measure 'Operating Profit Variance' =
+			VAR BudgetValue = [Budget Operating Profit]
+			VAR ActualValue = CALCULATE ( [Actual Operating Profit], KEEPFILTERS ( DimPeriod[HasBudget] = 1 ) )
+			RETURN
+			    IF ( NOT ISBLANK ( BudgetValue ), ActualValue - BudgetValue )
+		formatString: +#,0;-#,0;0
+		displayFolder: 4 Budget variance
+
+	/// Variance divided by budget.
+	measure 'Operating Profit Variance %' = DIVIDE ( [Operating Profit Variance], [Budget Operating Profit] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 4 Budget variance
+
+	/// Effect of the revenue variance on operating profit.
+	measure 'Revenue Impact' = CALCULATE ( [Profit Impact], KEEPFILTERS ( DimAccount[SectionOrder] <= 2 ) )
+		formatString: +#,0;-#,0;0
+		displayFolder: 4 Budget variance
+
+	/// Effect of the cost of sales variance on operating profit. Lower cost than budget is positive.
+	measure 'Cost of Sales Impact' = CALCULATE ( [Profit Impact], KEEPFILTERS ( DimAccount[SectionOrder] = 3 ) )
+		formatString: +#,0;-#,0;0
+		displayFolder: 4 Budget variance
+
+	/// Effect of the operating expense variance on operating profit. Higher expenses than budget are negative.
+	measure 'Expense Impact' = CALCULATE ( [Profit Impact], KEEPFILTERS ( DimAccount[SectionOrder] = 4 ) )
+		formatString: +#,0;-#,0;0
+		displayFolder: 4 Budget variance
+
+	/// Effect of the variance on operating profit. Positive is favourable for every account type. Includes the one expense account without a budget.
+	measure 'Profit Impact' =
+			VAR HasBudgetRows =
+			    NOT ISEMPTY ( CALCULATETABLE ( FactFinance, KEEPFILTERS ( DimPeriod[HasBudget] = 1 ), KEEPFILTERS ( DimAccount[SectionOrder] <= 4 ) ) )
+			VAR ActualValue = CALCULATE ( [Actual Signed], KEEPFILTERS ( DimPeriod[HasBudget] = 1 ), KEEPFILTERS ( DimAccount[SectionOrder] <= 4 ) )
+			VAR BudgetValue = CALCULATE ( [Budget Signed], KEEPFILTERS ( DimAccount[SectionOrder] <= 4 ) )
+			RETURN
+			    IF ( HasBudgetRows, ActualValue - BudgetValue )
+		formatString: +#,0;-#,0;0
+		displayFolder: 4 Budget variance
+
+	/// Favourable when the variance raises operating profit, whatever the account type.
+	measure 'Variance Status' =
+			VAR Impact = [Profit Impact]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( Impact ), BLANK (), ROUND ( Impact, 0 ) > 0, "Favourable", ROUND ( Impact, 0 ) < 0, "Unfavourable", "On budget" )
+		displayFolder: 4 Budget variance
+
+	/// Text colour for variance status.
+	measure 'Status Colour' = SWITCH ( [Variance Status], "Favourable", "#00735C", "Unfavourable", "#B3261E", "#1B2733" )
+		isHidden
+		displayFolder: 9 Display
+
+	/// Text colour for statement variances.
+	measure 'Line Colour' = SWITCH ( TRUE (), [Line Variance] > 0, "#00735C", [Line Variance] < 0, "#B3261E", "#1B2733" )
+		isHidden
+		displayFolder: 9 Display
+
+	/// Months in which operating profit was below budget.
+	measure 'Months Below Budget' =
+			IF (
+			    NOT ISBLANK ( [Budget Operating Profit] ),
+			    COUNTROWS ( FILTER ( CALCULATETABLE ( VALUES ( DimPeriod[PeriodKey] ), KEEPFILTERS ( DimPeriod[HasBudget] = 1 ) ), [Operating Profit Variance] < 0 ) ) + 0
+			)
+		formatString: 0
+		displayFolder: 4 Budget variance
+
+	/// Actual from December to the latest selected month of one financial year.
+	measure 'YTD Actual Revenue' =
+			VAR LastMonth = CALCULATE ( MAX ( DimPeriod[FinancialMonth] ), KEEPFILTERS ( DimPeriod[HasMonthlyPosting] = 1 ) )
+			VAR CurrentYear = SELECTEDVALUE ( DimPeriod[FinancialYearNumber] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( CurrentYear ) && NOT ISBLANK ( LastMonth ),
+			        CALCULATE ( [Actual Revenue], REMOVEFILTERS ( DimPeriod ), DimPeriod[FinancialYearNumber] = CurrentYear, DimPeriod[FinancialMonth] <= LastMonth )
+			    )
+		formatString: #,0
+		displayFolder: 5 Time comparison
+
+	/// Budget from December to the latest selected month of one financial year.
+	measure 'YTD Budget Revenue' =
+			VAR LastMonth = CALCULATE ( MAX ( DimPeriod[FinancialMonth] ), KEEPFILTERS ( DimPeriod[HasMonthlyPosting] = 1 ) )
+			VAR CurrentYear = SELECTEDVALUE ( DimPeriod[FinancialYearNumber] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( CurrentYear ) && NOT ISBLANK ( LastMonth ),
+			        CALCULATE ( [Budget Revenue], REMOVEFILTERS ( DimPeriod ), DimPeriod[FinancialYearNumber] = CurrentYear, DimPeriod[FinancialMonth] <= LastMonth )
+			    )
+		formatString: #,0
+		displayFolder: 5 Time comparison
+
+	/// Year-to-date actual less year-to-date budget.
+	measure 'YTD Revenue Variance' = IF ( NOT ISBLANK ( [YTD Budget Revenue] ), [YTD Actual Revenue] - [YTD Budget Revenue] )
+		formatString: +#,0;-#,0;0
+		displayFolder: 5 Time comparison
+
+	/// Actuals for the same months one year earlier.
+	measure 'Prior Year Revenue' =
+			VAR PriorKeys = SELECTCOLUMNS ( VALUES ( DimPeriod[PeriodKey] ), "PriorKey", DimPeriod[PeriodKey] - 100 )
+			RETURN
+			    CALCULATE ( [Actual Revenue], REMOVEFILTERS ( DimPeriod ), TREATAS ( PriorKeys, DimPeriod[PeriodKey] ) )
+		formatString: #,0
+		displayFolder: 5 Time comparison
+
+	/// Total change against the same months one year earlier. Months without a prior year are left out.
+	measure 'Revenue YoY Change' =
+			VAR Result =
+			    SUMX (
+			        VALUES ( DimPeriod[PeriodKey] ),
+			        VAR CurrentValue = [Actual Revenue]
+			        VAR PriorValue = [Prior Year Revenue]
+			        RETURN
+			            IF ( NOT ISBLANK ( CurrentValue ) && NOT ISBLANK ( PriorValue ), CurrentValue - PriorValue )
+			    )
+			RETURN
+			    Result
+		formatString: +#,0;-#,0;0
+		displayFolder: 5 Time comparison
+
+	/// Total growth: all organisations active in each period. Blank when the prior value is zero or a loss, because a percentage would mislead.
+	measure 'Revenue YoY %' =
+			VAR PriorTotal = CALCULATE ( [Prior Year Revenue], KEEPFILTERS ( DimPeriod[HasMonthlyPosting] = 1 ) )
+			RETURN
+			    IF ( PriorTotal > 0, DIVIDE ( [Revenue YoY Change], PriorTotal ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 5 Time comparison
+
+	/// Like-for-like growth: only organisations with postings in both equivalent months.
+	measure 'Revenue LFL %' =
+			VAR Pairs =
+			    ADDCOLUMNS (
+			        CROSSJOIN ( VALUES ( DimPeriod[PeriodKey] ), VALUES ( DimOrganization[OrganizationKey] ) ),
+			        "@Current", [Actual Revenue],
+			        "@Prior", [Prior Year Revenue]
+			    )
+			VAR Comparable = FILTER ( Pairs, NOT ISBLANK ( [@Current] ) && NOT ISBLANK ( [@Prior] ) )
+			VAR PriorTotal = SUMX ( Comparable, [@Prior] )
+			RETURN
+			    IF ( PriorTotal > 0, DIVIDE ( SUMX ( Comparable, [@Current] ) - PriorTotal, PriorTotal ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 5 Time comparison
+
+	/// Actual from December to the latest selected month of one financial year.
+	measure 'YTD Actual Expenses' =
+			VAR LastMonth = CALCULATE ( MAX ( DimPeriod[FinancialMonth] ), KEEPFILTERS ( DimPeriod[HasMonthlyPosting] = 1 ) )
+			VAR CurrentYear = SELECTEDVALUE ( DimPeriod[FinancialYearNumber] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( CurrentYear ) && NOT ISBLANK ( LastMonth ),
+			        CALCULATE ( [Actual Expenses], REMOVEFILTERS ( DimPeriod ), DimPeriod[FinancialYearNumber] = CurrentYear, DimPeriod[FinancialMonth] <= LastMonth )
+			    )
+		formatString: #,0
+		displayFolder: 5 Time comparison
+
+	/// Budget from December to the latest selected month of one financial year.
+	measure 'YTD Budget Expenses' =
+			VAR LastMonth = CALCULATE ( MAX ( DimPeriod[FinancialMonth] ), KEEPFILTERS ( DimPeriod[HasMonthlyPosting] = 1 ) )
+			VAR CurrentYear = SELECTEDVALUE ( DimPeriod[FinancialYearNumber] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( CurrentYear ) && NOT ISBLANK ( LastMonth ),
+			        CALCULATE ( [Budget Expenses], REMOVEFILTERS ( DimPeriod ), DimPeriod[FinancialYearNumber] = CurrentYear, DimPeriod[FinancialMonth] <= LastMonth )
+			    )
+		formatString: #,0
+		displayFolder: 5 Time comparison
+
+	/// Year-to-date actual less year-to-date budget.
+	measure 'YTD Expenses Variance' = IF ( NOT ISBLANK ( [YTD Budget Expenses] ), [YTD Actual Expenses] - [YTD Budget Expenses] )
+		formatString: +#,0;-#,0;0
+		displayFolder: 5 Time comparison
+
+	/// Actuals for the same months one year earlier.
+	measure 'Prior Year Expenses' =
+			VAR PriorKeys = SELECTCOLUMNS ( VALUES ( DimPeriod[PeriodKey] ), "PriorKey", DimPeriod[PeriodKey] - 100 )
+			RETURN
+			    CALCULATE ( [Actual Expenses], REMOVEFILTERS ( DimPeriod ), TREATAS ( PriorKeys, DimPeriod[PeriodKey] ) )
+		formatString: #,0
+		displayFolder: 5 Time comparison
+
+	/// Total change against the same months one year earlier. Months without a prior year are left out.
+	measure 'Expenses YoY Change' =
+			VAR Result =
+			    SUMX (
+			        VALUES ( DimPeriod[PeriodKey] ),
+			        VAR CurrentValue = [Actual Expenses]
+			        VAR PriorValue = [Prior Year Expenses]
+			        RETURN
+			            IF ( NOT ISBLANK ( CurrentValue ) && NOT ISBLANK ( PriorValue ), CurrentValue - PriorValue )
+			    )
+			RETURN
+			    Result
+		formatString: +#,0;-#,0;0
+		displayFolder: 5 Time comparison
+
+	/// Total growth: all organisations active in each period. Blank when the prior value is zero or a loss, because a percentage would mislead.
+	measure 'Expenses YoY %' =
+			VAR PriorTotal = CALCULATE ( [Prior Year Expenses], KEEPFILTERS ( DimPeriod[HasMonthlyPosting] = 1 ) )
+			RETURN
+			    IF ( PriorTotal > 0, DIVIDE ( [Expenses YoY Change], PriorTotal ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 5 Time comparison
+
+	/// Like-for-like growth: only organisations with postings in both equivalent months.
+	measure 'Expenses LFL %' =
+			VAR Pairs =
+			    ADDCOLUMNS (
+			        CROSSJOIN ( VALUES ( DimPeriod[PeriodKey] ), VALUES ( DimOrganization[OrganizationKey] ) ),
+			        "@Current", [Actual Expenses],
+			        "@Prior", [Prior Year Expenses]
+			    )
+			VAR Comparable = FILTER ( Pairs, NOT ISBLANK ( [@Current] ) && NOT ISBLANK ( [@Prior] ) )
+			VAR PriorTotal = SUMX ( Comparable, [@Prior] )
+			RETURN
+			    IF ( PriorTotal > 0, DIVIDE ( SUMX ( Comparable, [@Current] ) - PriorTotal, PriorTotal ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 5 Time comparison
+
+	/// Actual from December to the latest selected month of one financial year.
+	measure 'YTD Actual Operating Profit' =
+			VAR LastMonth = CALCULATE ( MAX ( DimPeriod[FinancialMonth] ), KEEPFILTERS ( DimPeriod[HasMonthlyPosting] = 1 ) )
+			VAR CurrentYear = SELECTEDVALUE ( DimPeriod[FinancialYearNumber] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( CurrentYear ) && NOT ISBLANK ( LastMonth ),
+			        CALCULATE ( [Actual Operating Profit], REMOVEFILTERS ( DimPeriod ), DimPeriod[FinancialYearNumber] = CurrentYear, DimPeriod[FinancialMonth] <= LastMonth )
+			    )
+		formatString: #,0
+		displayFolder: 5 Time comparison
+
+	/// Budget from December to the latest selected month of one financial year.
+	measure 'YTD Budget Operating Profit' =
+			VAR LastMonth = CALCULATE ( MAX ( DimPeriod[FinancialMonth] ), KEEPFILTERS ( DimPeriod[HasMonthlyPosting] = 1 ) )
+			VAR CurrentYear = SELECTEDVALUE ( DimPeriod[FinancialYearNumber] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( CurrentYear ) && NOT ISBLANK ( LastMonth ),
+			        CALCULATE ( [Budget Operating Profit], REMOVEFILTERS ( DimPeriod ), DimPeriod[FinancialYearNumber] = CurrentYear, DimPeriod[FinancialMonth] <= LastMonth )
+			    )
+		formatString: #,0
+		displayFolder: 5 Time comparison
+
+	/// Year-to-date actual less year-to-date budget.
+	measure 'YTD Operating Profit Variance' = IF ( NOT ISBLANK ( [YTD Budget Operating Profit] ), [YTD Actual Operating Profit] - [YTD Budget Operating Profit] )
+		formatString: +#,0;-#,0;0
+		displayFolder: 5 Time comparison
+
+	/// Actuals for the same months one year earlier.
+	measure 'Prior Year Operating Profit' =
+			VAR PriorKeys = SELECTCOLUMNS ( VALUES ( DimPeriod[PeriodKey] ), "PriorKey", DimPeriod[PeriodKey] - 100 )
+			RETURN
+			    CALCULATE ( [Actual Operating Profit], REMOVEFILTERS ( DimPeriod ), TREATAS ( PriorKeys, DimPeriod[PeriodKey] ) )
+		formatString: #,0
+		displayFolder: 5 Time comparison
+
+	/// Total change against the same months one year earlier. Months without a prior year are left out.
+	measure 'Operating Profit YoY Change' =
+			VAR Result =
+			    SUMX (
+			        VALUES ( DimPeriod[PeriodKey] ),
+			        VAR CurrentValue = [Actual Operating Profit]
+			        VAR PriorValue = [Prior Year Operating Profit]
+			        RETURN
+			            IF ( NOT ISBLANK ( CurrentValue ) && NOT ISBLANK ( PriorValue ), CurrentValue - PriorValue )
+			    )
+			RETURN
+			    Result
+		formatString: +#,0;-#,0;0
+		displayFolder: 5 Time comparison
+
+	/// Total growth: all organisations active in each period. Blank when the prior value is zero or a loss, because a percentage would mislead.
+	measure 'Operating Profit YoY %' =
+			VAR PriorTotal = CALCULATE ( [Prior Year Operating Profit], KEEPFILTERS ( DimPeriod[HasMonthlyPosting] = 1 ) )
+			RETURN
+			    IF ( PriorTotal > 0, DIVIDE ( [Operating Profit YoY Change], PriorTotal ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 5 Time comparison
+
+	/// Like-for-like growth: only organisations with postings in both equivalent months.
+	measure 'Operating Profit LFL %' =
+			VAR Pairs =
+			    ADDCOLUMNS (
+			        CROSSJOIN ( VALUES ( DimPeriod[PeriodKey] ), VALUES ( DimOrganization[OrganizationKey] ) ),
+			        "@Current", [Actual Operating Profit],
+			        "@Prior", [Prior Year Operating Profit]
+			    )
+			VAR Comparable = FILTER ( Pairs, NOT ISBLANK ( [@Current] ) && NOT ISBLANK ( [@Prior] ) )
+			VAR PriorTotal = SUMX ( Comparable, [@Prior] )
+			RETURN
+			    IF ( PriorTotal > 0, DIVIDE ( SUMX ( Comparable, [@Current] ) - PriorTotal, PriorTotal ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 5 Time comparison
+
+	/// Statement line, actual. Costs are shown in brackets.
+	measure 'Line Actual' =
+			VAR FromSection = SELECTEDVALUE ( StatementLine[FromSection] )
+			VAR ToSection = SELECTEDVALUE ( StatementLine[ToSection] )
+			VAR IsSubtotalDetail = FromSection <> ToSection && ISINSCOPE ( DimAccount[Account] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( FromSection ) && NOT IsSubtotalDetail && NOT ISFILTERED ( DimDepartment[Department] ),
+			        CALCULATE ( [Actual Signed], KEEPFILTERS ( DimAccount[SectionOrder] >= FromSection && DimAccount[SectionOrder] <= ToSection ) )
+			    )
+		formatString: #,0;(#,0);0
+		displayFolder: 6 Statement
+
+	/// Statement line, budget. Blank below operating profit, because those lines have no budget.
+	measure 'Line Budget' =
+			VAR FromSection = SELECTEDVALUE ( StatementLine[FromSection] )
+			VAR ToSection = SELECTEDVALUE ( StatementLine[ToSection] )
+			VAR IsSubtotalDetail = FromSection <> ToSection && ISINSCOPE ( DimAccount[Account] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( FromSection ) && NOT IsSubtotalDetail && NOT ISFILTERED ( DimDepartment[Department] ) && ToSection <= 4,
+			        CALCULATE ( [Budget Signed], KEEPFILTERS ( DimAccount[SectionOrder] >= FromSection && DimAccount[SectionOrder] <= ToSection ) )
+			    )
+		formatString: #,0;(#,0);0
+		displayFolder: 6 Statement
+
+	/// Effect on profit of the difference from budget. Positive is favourable on every line.
+	measure 'Line Variance' =
+			VAR BudgetValue = [Line Budget]
+			VAR ActualValue = CALCULATE ( [Line Actual], KEEPFILTERS ( DimPeriod[HasBudget] = 1 ) )
+			RETURN
+			    IF ( NOT ISBLANK ( BudgetValue ), ActualValue - BudgetValue )
+		formatString: +#,0;-#,0;0
+		displayFolder: 6 Statement
+
+	/// Statement variance divided by the size of the budget.
+	measure 'Line Variance %' = DIVIDE ( [Line Variance], ABS ( [Line Budget] ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 6 Statement
+
+	/// Actual line as a share of actual net revenue.
+	measure 'Line % of Revenue' = DIVIDE ( [Line Actual], [Actual Revenue All Accounts] )
+		formatString: 0.0%;(0.0%);0.0%
+		displayFolder: 6 Statement
+
+	/// Net revenue used as the base for margins.
+	measure 'Actual Revenue All Accounts' = CALCULATE ( [Actual Revenue], REMOVEFILTERS ( DimAccount ) )
+		formatString: #,0
+		isHidden
+		displayFolder: 6 Statement
+
+	/// Year-end adjustment batches: effect on operating expenses. Not included in the other measures.
+	measure 'Adjustment Expenses' = CALCULATE ( [Amount], KEEPFILTERS ( FactFinance[PostingType] = "Year-end adjustment" ), KEEPFILTERS ( DimAccount[SectionOrder] = 4 ) )
+		formatString: #,0;-#,0;0
+		displayFolder: 7 Adjustments
+
+	/// Year-end adjustment batches: effect on other income and expense.
+	measure 'Adjustment Other Income' = CALCULATE ( [Signed Amount], KEEPFILTERS ( FactFinance[PostingType] = "Year-end adjustment" ), KEEPFILTERS ( DimAccount[SectionOrder] = 5 ) )
+		formatString: #,0;-#,0;0
+		displayFolder: 7 Adjustments
+
+	/// Net effect of the year-end adjustment batches on net income.
+	measure 'Adjustment Net Income' = IF ( NOT ISBLANK ( [Adjustment Expenses] ), ROUND ( CALCULATE ( [Signed Amount], KEEPFILTERS ( FactFinance[PostingType] = "Year-end adjustment" ) ), 2 ) + 0 )
+		formatString: #,0;-#,0;0
+		displayFolder: 7 Adjustments
+
+	/// FY2013 actual, the starting point of the projection.
+	measure 'FY2013 Revenue' = CALCULATE ( [Actual Revenue], REMOVEFILTERS ( DimPeriod[Financial year] ), REMOVEFILTERS ( DimPeriod[FinancialYearNumber] ), DimPeriod[FinancialYearNumber] = 2013 )
+		formatString: #,0
+		displayFolder: 8 Projection (assumption-based)
+
+	/// FY2013 actual, the starting point of the projection.
+	measure 'FY2013 Gross Profit' = CALCULATE ( [Actual Gross Profit], REMOVEFILTERS ( DimPeriod[Financial year] ), REMOVEFILTERS ( DimPeriod[FinancialYearNumber] ), DimPeriod[FinancialYearNumber] = 2013 )
+		formatString: #,0
+		displayFolder: 8 Projection (assumption-based)
+
+	/// FY2013 actual, the starting point of the projection.
+	measure 'FY2013 Expenses' = CALCULATE ( [Actual Expenses], REMOVEFILTERS ( DimPeriod[Financial year] ), REMOVEFILTERS ( DimPeriod[FinancialYearNumber] ), DimPeriod[FinancialYearNumber] = 2013 )
+		formatString: #,0
+		displayFolder: 8 Projection (assumption-based)
+
+	/// FY2013 actual, the starting point of the projection.
+	measure 'FY2013 Operating Profit' = CALCULATE ( [Actual Operating Profit], REMOVEFILTERS ( DimPeriod[Financial year] ), REMOVEFILTERS ( DimPeriod[FinancialYearNumber] ), DimPeriod[FinancialYearNumber] = 2013 )
+		formatString: #,0
+		displayFolder: 8 Projection (assumption-based)
+
+	/// Assumed revenue growth including the adjustment chosen on the page.
+	measure 'Projected Revenue Growth' = SELECTEDVALUE ( ProjectionAssumption[RevenueGrowth] ) + SELECTEDVALUE ( RevenueAdjustment[Value], 0 )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 8 Projection (assumption-based)
+
+	/// Assumed expense growth including the adjustment chosen on the page.
+	measure 'Projected Expense Growth' = SELECTEDVALUE ( ProjectionAssumption[ExpenseGrowth] ) + SELECTEDVALUE ( ExpenseAdjustment[Value], 0 )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 8 Projection (assumption-based)
+
+	/// Assumed change in gross margin, in percentage points.
+	measure 'Projected Margin Change' = SELECTEDVALUE ( ProjectionAssumption[GrossMarginChange] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 8 Projection (assumption-based)
+
+	/// FY2014 projection, not a source forecast.
+	measure 'Projected Revenue' = IF ( HASONEVALUE ( ProjectionAssumption[ScenarioKey] ), [FY2013 Revenue] * ( 1 + [Projected Revenue Growth] ) )
+		formatString: #,0
+		displayFolder: 8 Projection (assumption-based)
+
+	/// FY2014 projection, not a source forecast.
+	measure 'Projected Gross Profit' =
+			IF (
+			    HASONEVALUE ( ProjectionAssumption[ScenarioKey] ),
+			    VAR Growth = [Projected Revenue Growth]
+			    VAR MarginChange = [Projected Margin Change]
+			    RETURN
+			        SUMX ( VALUES ( DimPeriod[FinancialMonth] ), ( [FY2013 Gross Profit] + [FY2013 Revenue] * MarginChange ) * ( 1 + Growth ) )
+			)
+		formatString: #,0
+		displayFolder: 8 Projection (assumption-based)
+
+	/// FY2014 projection, not a source forecast.
+	measure 'Projected Expenses' = IF ( HASONEVALUE ( ProjectionAssumption[ScenarioKey] ), [FY2013 Expenses] * ( 1 + [Projected Expense Growth] ) )
+		formatString: #,0
+		displayFolder: 8 Projection (assumption-based)
+
+	/// FY2014 projection, not a source forecast.
+	measure 'Projected Operating Profit' = IF ( HASONEVALUE ( ProjectionAssumption[ScenarioKey] ), [Projected Gross Profit] - [Projected Expenses] )
+		formatString: #,0
+		displayFolder: 8 Projection (assumption-based)
+
+	/// Projected operating profit divided by projected revenue.
+	measure 'Projected Operating Margin' = DIVIDE ( [Projected Operating Profit], [Projected Revenue] )
+		formatString: 0.0%
+		displayFolder: 8 Projection (assumption-based)
+
+	/// Projected operating profit less FY2013 actual.
+	measure 'Projected Profit Change' = IF ( NOT ISBLANK ( [Projected Operating Profit] ), [Projected Operating Profit] - [FY2013 Operating Profit] )
+		formatString: +#,0;-#,0;0
+		displayFolder: 8 Projection (assumption-based)
+
+	/// Base case, FY2014 operating profit.
+	measure 'Base Projection' = CALCULATE ( [Projected Operating Profit], ProjectionAssumption[ScenarioKey] = 1 )
+		formatString: #,0
+		displayFolder: 8 Projection (assumption-based)
+
+	/// Optimistic case, FY2014 operating profit.
+	measure 'Optimistic Projection' = CALCULATE ( [Projected Operating Profit], ProjectionAssumption[ScenarioKey] = 2 )
+		formatString: #,0
+		displayFolder: 8 Projection (assumption-based)
+
+	/// Pessimistic case, FY2014 operating profit.
+	measure 'Pessimistic Projection' = CALCULATE ( [Projected Operating Profit], ProjectionAssumption[ScenarioKey] = 3 )
+		formatString: #,0
+		displayFolder: 8 Projection (assumption-based)
+
+	/// Text version for cards. No currency symbol for stored values, because they mix currencies.
+	measure 'Actual Revenue (card)' =
+			VAR Result = [Actual Revenue]
+			RETURN
+			    IF ( ISBLANK ( Result ), "No data", FORMAT ( Result, IF ( [Basis Key] = 2, "#,0,,.00\M;-#,0,,.00\M", "$#,0,,.00\M;-$#,0,,.00\M" ), "en-GB" ) )
+		displayFolder: 9 Display
+
+	/// Text version for cards. No currency symbol for stored values, because they mix currencies.
+	measure 'Actual Gross Profit (card)' =
+			VAR Result = [Actual Gross Profit]
+			RETURN
+			    IF ( ISBLANK ( Result ), "No data", FORMAT ( Result, IF ( [Basis Key] = 2, "#,0,,.00\M;-#,0,,.00\M", "$#,0,,.00\M;-$#,0,,.00\M" ), "en-GB" ) )
+		displayFolder: 9 Display
+
+	/// Text version for cards. No currency symbol for stored values, because they mix currencies.
+	measure 'Actual Expenses (card)' =
+			VAR Result = [Actual Expenses]
+			RETURN
+			    IF ( ISBLANK ( Result ), "No data", FORMAT ( Result, IF ( [Basis Key] = 2, "#,0,,.00\M;-#,0,,.00\M", "$#,0,,.00\M;-$#,0,,.00\M" ), "en-GB" ) )
+		displayFolder: 9 Display
+
+	/// Text version for cards. No currency symbol for stored values, because they mix currencies.
+	measure 'Actual Operating Profit (card)' =
+			VAR Result = [Actual Operating Profit]
+			RETURN
+			    IF ( ISBLANK ( Result ), "No data", FORMAT ( Result, IF ( [Basis Key] = 2, "#,0,,.00\M;-#,0,,.00\M", "$#,0,,.00\M;-$#,0,,.00\M" ), "en-GB" ) )
+		displayFolder: 9 Display
+
+	/// Text version for cards. No currency symbol for stored values, because they mix currencies.
+	measure 'Budget Expenses (card)' =
+			VAR Result = [Budget Expenses]
+			RETURN
+			    IF ( ISBLANK ( Result ), "No budget", FORMAT ( Result, IF ( [Basis Key] = 2, "#,0,,.00\M;-#,0,,.00\M", "$#,0,,.00\M;-$#,0,,.00\M" ), "en-GB" ) )
+		displayFolder: 9 Display
+
+	/// Text version for cards. No currency symbol for stored values, because they mix currencies.
+	measure 'FY2013 Operating Profit (card)' =
+			VAR Result = [FY2013 Operating Profit]
+			RETURN
+			    IF ( ISBLANK ( Result ), "No data", FORMAT ( Result, IF ( [Basis Key] = 2, "#,0,,.00\M;-#,0,,.00\M", "$#,0,,.00\M;-$#,0,,.00\M" ), "en-GB" ) )
+		displayFolder: 9 Display
+
+	/// Text version for cards. No currency symbol for stored values, because they mix currencies.
+	measure 'Base Projection (card)' =
+			VAR Result = [Base Projection]
+			RETURN
+			    IF ( ISBLANK ( Result ), "No data", FORMAT ( Result, IF ( [Basis Key] = 2, "#,0,,.00\M;-#,0,,.00\M", "$#,0,,.00\M;-$#,0,,.00\M" ), "en-GB" ) )
+		displayFolder: 9 Display
+
+	/// Text version for cards. No currency symbol for stored values, because they mix currencies.
+	measure 'Optimistic Projection (card)' =
+			VAR Result = [Optimistic Projection]
+			RETURN
+			    IF ( ISBLANK ( Result ), "No data", FORMAT ( Result, IF ( [Basis Key] = 2, "#,0,,.00\M;-#,0,,.00\M", "$#,0,,.00\M;-$#,0,,.00\M" ), "en-GB" ) )
+		displayFolder: 9 Display
+
+	/// Text version for cards. No currency symbol for stored values, because they mix currencies.
+	measure 'Pessimistic Projection (card)' =
+			VAR Result = [Pessimistic Projection]
+			RETURN
+			    IF ( ISBLANK ( Result ), "No data", FORMAT ( Result, IF ( [Basis Key] = 2, "#,0,,.00\M;-#,0,,.00\M", "$#,0,,.00\M;-$#,0,,.00\M" ), "en-GB" ) )
+		displayFolder: 9 Display
+
+	/// Text version for cards. No currency symbol for stored values, because they mix currencies.
+	measure 'Revenue Variance (card)' =
+			VAR Result = [Revenue Variance]
+			RETURN
+			    IF ( ISBLANK ( Result ), "No budget", FORMAT ( Result, IF ( [Basis Key] = 2, "+#,0,,.00\M;-#,0,,.00\M", "+$#,0,,.00\M;-$#,0,,.00\M" ), "en-GB" ) )
+		displayFolder: 9 Display
+
+	/// Text version for cards. No currency symbol for stored values, because they mix currencies.
+	measure 'Gross Profit Variance (card)' =
+			VAR Result = [Gross Profit Variance]
+			RETURN
+			    IF ( ISBLANK ( Result ), "No budget", FORMAT ( Result, IF ( [Basis Key] = 2, "+#,0,,.00\M;-#,0,,.00\M", "+$#,0,,.00\M;-$#,0,,.00\M" ), "en-GB" ) )
+		displayFolder: 9 Display
+
+	/// Text version for cards. No currency symbol for stored values, because they mix currencies.
+	measure 'Expense Variance (card)' =
+			VAR Result = [Expense Variance]
+			RETURN
+			    IF ( ISBLANK ( Result ), "No budget", FORMAT ( Result, IF ( [Basis Key] = 2, "+#,0,,.00\M;-#,0,,.00\M", "+$#,0,,.00\M;-$#,0,,.00\M" ), "en-GB" ) )
+		displayFolder: 9 Display
+
+	/// Text version for cards. No currency symbol for stored values, because they mix currencies.
+	measure 'Operating Profit Variance (card)' =
+			VAR Result = [Operating Profit Variance]
+			RETURN
+			    IF ( ISBLANK ( Result ), "No budget", FORMAT ( Result, IF ( [Basis Key] = 2, "+#,0,,.00\M;-#,0,,.00\M", "+$#,0,,.00\M;-$#,0,,.00\M" ), "en-GB" ) )
+		displayFolder: 9 Display
+
+	/// Text version for cards.
+	measure 'Revenue Variance % (card)' = IF ( ISBLANK ( [Revenue Variance %] ), "No budget", FORMAT ( [Revenue Variance %], "+0.0%;-0.0%;0.0%", "en-GB" ) )
+		displayFolder: 9 Display
+
+	/// Text version for cards.
+	measure 'Expense Variance % (card)' = IF ( ISBLANK ( [Expense Variance %] ), "No budget", FORMAT ( [Expense Variance %], "+0.0%;-0.0%;0.0%", "en-GB" ) )
+		displayFolder: 9 Display
+
+	/// Text version for cards.
+	measure 'Operating Profit Variance % (card)' = IF ( ISBLANK ( [Operating Profit Variance %] ), "No budget", FORMAT ( [Operating Profit Variance %], "+0.0%;-0.0%;0.0%", "en-GB" ) )
+		displayFolder: 9 Display
+
+	/// Text version for cards.
+	measure 'Months Below Budget (card)' = IF ( ISBLANK ( [Months Below Budget] ), "No budget", [Months Below Budget] & " of " & COUNTROWS ( CALCULATETABLE ( VALUES ( DimPeriod[PeriodKey] ), KEEPFILTERS ( DimPeriod[HasBudget] = 1 ) ) ) )
+		displayFolder: 9 Display
+
+	/// Currency warning shown on every page.
+	measure 'Basis Notice' =
+			IF (
+			    [Basis Key] = 2,
+			    "STORED VALUES - amounts in USD, CAD, EUR and AUD added together without conversion. For sensitivity checks only. Totals across organisations are not valid consolidated results.",
+			    "ESTIMATED USD - non-US amounts converted at rates inferred from the data (CAD 0.66, EUR 0.94, AUD 0.57). Canada's expense budget is assumed to be in USD already. Not verified USD results."
+			)
+		displayFolder: 9 Display
+
+	column Placeholder
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+	partition _Measures = m
+		mode: import
+		source =
+				#table(type table [Placeholder = text], {})

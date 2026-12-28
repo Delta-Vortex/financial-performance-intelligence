@@ -1,0 +1,174 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "notes_right",
+  "position": {
+    "x": 776,
+    "y": 118,
+    "z": 7000,
+    "height": 566,
+    "width": 480,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Evidence for the exchange rates",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "11pt",
+                      "color": "#1B2733"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "US amounts are whole numbers. About 99% of the non-US actual amounts have decimals, as if whole USD amounts had been divided by a rate.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10pt",
+                      "color": "#1B2733"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "All rates from 0.40 to 1.20 were tested. One fixed rate per currency fits almost perfectly (score 0.99 to 1.00 out of 1). No other rate scores above 0.30.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10pt",
+                      "color": "#1B2733"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Evidence for the Canadian budget",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "11pt",
+                      "color": "#1B2733"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "In the US divisions, actual expenses were 102% of budget. In Canada they were 154% if the budget is in CAD, but 102% if it is already in USD.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10pt",
+                      "color": "#1B2733"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Sales point the other way: they fit the US pattern only if the Canadian sales budget is in CAD. So only the expense budget is left unconverted.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10pt",
+                      "color": "#1B2733"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Why it matters",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "11pt",
+                      "color": "#1B2733"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "The FY2011 profit shortfall is $1.48M in the reported view. It would be $1.90M if the whole Canadian budget were converted.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10pt",
+                      "color": "#1B2733"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "The stored values show 2.21M, but add different currencies together, so that total has no single currency.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10pt",
+                      "color": "#1B2733"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Under every treatment, revenue is the largest cause of the shortfall. The size of the expense problem depends on the assumption.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10pt",
+                      "color": "#1B2733"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Evidence for the exchange rates US amounts are whole numbers. About 99% of the non-US actual amounts have decimals, as if whole USD amounts had been divided by a rate. All rates from 0.40 to 1.20 were tested. One fixed rate per currency fits almost perfectly (score 0.99 to 1.00 out of 1). No other rate scores above 0.30. Evidence for the Canadian budget In the US divisions, actual expenses were 102% of budget. In Canada they were 154% if the budget is in CAD, but 102% if it is already in USD. Sales point the other way: they fit the US pattern only if the Canadian sales budget is in CAD. So only the expense budget is left unconverted. Why it matters The FY2011 profit shortfall is $1.48M in the reported view. It would be $1.90M if the whole Canadian budget were converted. The stored values show 2.21M, but add different currencies together, so that total has no single currency. Under every treatment, revenue is the largest cause of the shortfall. The size of the expense problem depends on the assumption.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

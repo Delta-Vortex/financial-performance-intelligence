@@ -1,0 +1,48 @@
+/// Assumptions for the FY2014 projection. Choices for this simulation, not source data.
+table ProjectionAssumption
+
+	column ScenarioKey
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: ScenarioKey
+
+	column Projection
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Projection
+		sortByColumn: ScenarioKey
+
+	column RevenueGrowth
+		dataType: double
+		isHidden
+		formatString: 0.0%
+		summarizeBy: none
+		sourceColumn: RevenueGrowth
+
+	column GrossMarginChange
+		dataType: double
+		isHidden
+		formatString: 0.0%
+		summarizeBy: none
+		sourceColumn: GrossMarginChange
+
+	column ExpenseGrowth
+		dataType: double
+		isHidden
+		formatString: 0.0%
+		summarizeBy: none
+		sourceColumn: ExpenseGrowth
+
+	partition ProjectionAssumption = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, SqlDatabase),
+				    Data = Source{[Schema = "fin", Item = "ProjectionAssumption"]}[Data],
+				    Typed = Table.TransformColumnTypes(Data, {{"RevenueGrowth", type number}, {"GrossMarginChange", type number}, {"ExpenseGrowth", type number}}),
+				    Renamed = Table.RenameColumns(Typed, {{"ScenarioName", "Projection"}})
+				in
+				    Renamed

@@ -1,0 +1,45 @@
+BasisName,AccountGroup,AccountName,Actual,Budget,Variance,VariancePct,UnfavourableCells,Cells
+Estimated USD,Labor Expenses,Salaries,5053929.8662,4993200.0000,60729.8662,0.0122,106,216
+Estimated USD,Labor Expenses,Payroll Taxes,500394.2132,470730.0000,29664.2132,0.0630,139,216
+Estimated USD,Labor Expenses,Employee Benefits,374312.7126,347010.0000,27302.7126,0.0787,125,216
+Estimated USD,Telephone and Utilities,Telephone,200544.3920,189060.0000,11484.3920,0.0607,132,216
+Estimated USD,Commissions,Commissions,661561.9906,651600.0000,9961.9906,0.0153,35,72
+Estimated USD,Depreciation,Building Leasehold,127039.0760,119340.0000,7699.0760,0.0645,141,216
+Estimated USD,Rent,Rent,109417.0442,103350.0000,6067.0442,0.0587,129,216
+Estimated USD,Telephone and Utilities,Utilities,108874.0000,103170.0000,5704.0000,0.0553,137,216
+Estimated USD,Travel Expenses,Travel Transportation,77751.9170,72840.0000,4911.9170,0.0674,123,216
+Estimated USD,Travel Expenses,Travel Lodging,70659.8936,67320.0000,3339.8936,0.0496,124,216
+Estimated USD,Depreciation,Vehicles,78628.9530,75930.0000,2698.9530,0.0355,123,216
+Estimated USD,Marketing,Marketing Collateral,40656.7362,38310.0000,2346.7362,0.0613,35,72
+Estimated USD,Professional Services,Professional Services,36280.8184,34260.0000,2020.8184,0.0590,138,216
+Estimated USD,Travel Expenses,Meals,35966.8172,34080.0000,1886.8172,0.0554,120,216
+Estimated USD,Depreciation,Amortization of Goodwill,22175.7680,20940.0000,1235.7680,0.0590,138,216
+Estimated USD,Depreciation,Other Assets depreciation,24077.7536,23280.0000,797.7536,0.0343,118,216
+Estimated USD,Other Expenses,Other Expenses,33057.7798,32340.0000,717.7798,0.0222,127,216
+Estimated USD,Depreciation,Furniture and Fixtures,27726.7776,27240.0000,486.7776,0.0179,114,216
+Estimated USD,Depreciation,Equipment,7929.7194,7920.0000,9.7194,0.0012,100,216
+Estimated USD,Travel Expenses,Entertainment,26974.7610,27390.0000,-415.2390,-0.0152,92,216
+Estimated USD,Office Supplies,Office Supplies,50796.8372,53910.0000,-3113.1628,-0.0577,80,216
+Estimated USD,Marketing,Conferences,9649.7152,13980.0000,-4330.2848,-0.3097,10,216
+Stored values,Labor Expenses,Salaries,5474060.0700,4993200.0000,480860.0700,0.0963,123,216
+Stored values,Commissions,Commissions,728726.4100,651600.0000,77126.4100,0.1184,39,72
+Stored values,Labor Expenses,Payroll Taxes,542323.0200,470730.0000,71593.0200,0.1521,154,216
+Stored values,Labor Expenses,Employee Benefits,403010.1100,347010.0000,56000.1100,0.1614,138,216
+Stored values,Telephone and Utilities,Telephone,220302.2000,189060.0000,31242.2000,0.1653,148,216
+Stored values,Depreciation,Building Leasehold,137561.6000,119340.0000,18221.6000,0.1527,158,216
+Stored values,Rent,Rent,118471.3700,103350.0000,15121.3700,0.1463,149,216
+Stored values,Telephone and Utilities,Utilities,117697.0000,103170.0000,14527.0000,0.1408,153,216
+Stored values,Travel Expenses,Travel Transportation,83687.4500,72840.0000,10847.4500,0.1489,136,216
+Stored values,Depreciation,Vehicles,85144.0500,75930.0000,9214.0500,0.1213,141,216
+Stored values,Travel Expenses,Travel Lodging,76052.9600,67320.0000,8732.9600,0.1297,142,216
+Stored values,Marketing,Marketing Collateral,45279.5700,38310.0000,6969.5700,0.1819,36,72
+Stored values,Professional Services,Professional Services,39851.2400,34260.0000,5591.2400,0.1632,158,216
+Stored values,Travel Expenses,Meals,38744.4200,34080.0000,4664.4200,0.1369,133,216
+Stored values,Other Expenses,Other Expenses,35875.0300,32340.0000,3535.0300,0.1093,133,216
+Stored values,Depreciation,Amortization of Goodwill,24016.8000,20940.0000,3076.8000,0.1469,148,216
+Stored values,Depreciation,Other Assets depreciation,26077.9600,23280.0000,2797.9600,0.1202,136,216
+Stored values,Depreciation,Furniture and Fixtures,30028.3600,27240.0000,2788.3600,0.1024,136,216
+Stored values,Travel Expenses,Entertainment,29055.8500,27390.0000,1665.8500,0.0608,115,216
+Stored values,Office Supplies,Office Supplies,54797.4200,53910.0000,887.4200,0.0165,96,216
+Stored values,Depreciation,Equipment,8593.0900,7920.0000,673.0900,0.0850,118,216
+Stored values,Marketing,Conferences,10419.7200,13980.0000,-3560.2800,-0.2547,22,216
