@@ -27,7 +27,17 @@ Departments can only be compared on expenses. Research and Development (+77K) an
 
 It improved in FY2012 and weakened in FY2013. The operating margin went from 27.5% to 28.3% and then 25.0%.
 
-Total operating profit still grew 12.7% in FY2013, because France, Germany and Australia are new. In North America, revenue grew 7.6%, expenses grew 13.8% and operating profit fell 4.0%.
+Total operating profit still grew 12.7% in FY2013. Most of this came from organisations that were already active in FY2012: like-for-like growth was 11.9%.
+
+| FY2013 change in operating profit | Amount |
+|---|---:|
+| France and Germany | +1,424,373 |
+| North America | -351,663 |
+| **Existing organisations (like-for-like)** | **+1,072,710** |
+| Australia, new in FY2013 | +72,348 |
+| **Total** | **+1,145,058** |
+
+France and Germany started in December 2011, so FY2012 was their first year and FY2013 their second. Their growth more than made up for North America, where revenue grew 7.6%, expenses grew 13.8% and operating profit fell 4.0%.
 
 ### 4. Is it revenue or expenses?
 

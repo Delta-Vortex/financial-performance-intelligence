@@ -79,7 +79,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Profit growth in FY2013 came from the new units outside North America. In the six North American divisions, revenue grew 7.6% but expenses grew 13.8%, so their operating profit fell 4.0%.",
+                    "value": "FY2013 profit growth came mainly from France and Germany, both active since FY2012. In the six North American divisions, revenue grew 7.6% but expenses grew 13.8%, so their operating profit fell 4.0%.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",
@@ -161,7 +161,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Key findings (estimated USD) Budget missed. FY2011 operating profit was $5.48M against a budget of $6.95M, 21% short. Revenue is the main cause. Net revenue was 9.6% below budget and missed it in every month. Lower gross profit explains 88% of the profit shortfall, higher expenses 12%. Southwest had the largest shortfall, $0.50M or 34% of the total. Profitability has weakened since. The operating margin rose to 28.3% in FY2012 and fell to 25.0% in FY2013. Profit growth in FY2013 came from the new units outside North America. In the six North American divisions, revenue grew 7.6% but expenses grew 13.8%, so their operating profit fell 4.0%. Southeast has made an operating loss for two years in a row. Priorities 1. Review the sales plan and forecasting method, starting with Southwest. 2. Set an expense limit linked to revenue in North America. 3. Decide on a recovery plan for Southeast. These notes describe all data and do not change with the filters.'"
+                  "Value": "'Key findings (estimated USD) Budget missed. FY2011 operating profit was $5.48M against a budget of $6.95M, 21% short. Revenue is the main cause. Net revenue was 9.6% below budget and missed it in every month. Lower gross profit explains 88% of the profit shortfall, higher expenses 12%. Southwest had the largest shortfall, $0.50M or 34% of the total. Profitability has weakened since. The operating margin rose to 28.3% in FY2012 and fell to 25.0% in FY2013. FY2013 profit growth came mainly from France and Germany, both active since FY2012. In the six North American divisions, revenue grew 7.6% but expenses grew 13.8%, so their operating profit fell 4.0%. Southeast has made an operating loss for two years in a row. Priorities 1. Review the sales plan and forecasting method, starting with Southwest. 2. Set an expense limit linked to revenue in North America. 3. Decide on a recovery plan for Southeast. These notes describe all data and do not change with the filters.'"
                 }
               }
             }

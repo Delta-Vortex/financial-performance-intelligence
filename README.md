@@ -1,6 +1,6 @@
 # Financial Performance Intelligence
 
-Budget and profitability reporting built on SQL Server, with a six-page Power BI report and an Excel workbook for monthly management reporting. Every figure was reconciled between the three.
+Budget and profitability reporting built on SQL Server, with a six-page Power BI report and an Excel workbook for monthly management reporting. Financial measures were independently reconciled against SQL Server, covering 45,336 Power BI comparisons and 91 Excel control figures.
 
 > **Portfolio simulation.** The business request and the manager are simulated. The data is AdventureWorksDW2022, a fictional company published by Microsoft as sample data. This is not commercial work.
 
@@ -23,7 +23,7 @@ Estimated USD. FY2011 runs from December 2010 to November 2011 and is the only y
 | Operating profit | 5.48M | 6.95M | -21.2% |
 
 - **Revenue is the main cause.** It missed budget in all 12 months. Lower gross profit explains 88% of the profit shortfall and higher expenses 12%.
-- **Growth became less profitable.** In the six North American divisions, FY2013 revenue grew 7.6% while expenses grew 13.8%, so operating profit fell 4.0%.
+- **Growth became less profitable in North America.** In its six divisions, FY2013 revenue grew 7.6% while expenses grew 13.8%, so operating profit fell 4.0%.
 - **Southeast lost money two years in a row**, in FY2012 and FY2013.
 - **The currency assumption changes the diagnosis.** In the stored values, Canada looks like the worst performer because of expenses. The evidence suggests that most of this comes from comparing two currencies.
 
