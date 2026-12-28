@@ -1,0 +1,18 @@
+# Database backups are downloaded, not versioned
+*.bak
+
+# Power BI local state and cached data
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/unappliedChanges.json
+
+# Excel lock files
+~$*.xlsx
+
+# Python
+__pycache__/
+.pytest_cache/
+.venv/
+
+# Transfer archives
+_transfer/
