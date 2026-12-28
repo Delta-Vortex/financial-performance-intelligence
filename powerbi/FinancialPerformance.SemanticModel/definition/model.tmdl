@@ -1,0 +1,22 @@
+model Model
+	culture: en-GB
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-GB
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table FactFinance
+ref table DimPeriod
+ref table DimOrganization
+ref table DimDepartment
+ref table DimAccount
+ref table ReportingBasis
+ref table ProjectionAssumption
+ref table CurrencySensitivity
+ref table StatementLine
+ref table RevenueAdjustment
+ref table ExpenseAdjustment
+ref table _Measures

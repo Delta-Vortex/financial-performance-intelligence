@@ -1,0 +1,70 @@
+/// Profit and loss postings, one row per source row. Balance sheet and statistical accounts are left out in SQL.
+table FactFinance
+
+	column PeriodKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: PeriodKey
+
+	column OrganizationKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: OrganizationKey
+
+	column DepartmentKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: DepartmentKey
+
+	column AccountKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: AccountKey
+
+	column Scenario
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Scenario
+
+	column PostingType
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: PostingType
+
+	/// Source value, unchanged. The currency differs between organisations.
+	column AmountStored
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		summarizeBy: none
+		sourceColumn: AmountStored
+
+	/// Estimate in USD at inferred rates.
+	column AmountUsd
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		summarizeBy: none
+		sourceColumn: AmountUsd
+
+	column ProfitSign
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: ProfitSign
+
+	partition FactFinance = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, SqlDatabase),
+				    Data = Source{[Schema = "fin", Item = "FactFinance"]}[Data],
+				    Columns = Table.SelectColumns(Data, {"PeriodKey", "OrganizationKey", "DepartmentKey", "AccountKey", "Scenario", "PostingType", "AmountStored", "AmountUsd", "ProfitSign"})
+				in
+				    Columns

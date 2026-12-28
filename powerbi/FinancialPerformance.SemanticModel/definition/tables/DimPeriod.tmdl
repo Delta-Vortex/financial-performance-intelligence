@@ -1,0 +1,77 @@
+/// Reporting months. The financial year runs from December to November, inferred from the posting pattern.
+table DimPeriod
+
+	column PeriodKey
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: PeriodKey
+
+	column PeriodStart
+		dataType: dateTime
+		isHidden
+		formatString: mmm yyyy
+		summarizeBy: none
+		sourceColumn: PeriodStart
+
+	column Month
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Month
+		sortByColumn: PeriodStart
+
+	column FinancialYearNumber
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: FinancialYearNumber
+
+	/// FY2011 runs from December 2010 to November 2011.
+	column 'Financial year'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Financial year
+		sortByColumn: FinancialYearNumber
+
+	column FinancialMonth
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: FinancialMonth
+
+	column 'Month name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Month name
+		sortByColumn: FinancialMonth
+
+	column HasMonthlyPosting
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: HasMonthlyPosting
+
+	column HasBudget
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: HasBudget
+
+	partition DimPeriod = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, SqlDatabase),
+				    Data = Source{[Schema = "fin", Item = "DimPeriod"]}[Data],
+				    Renamed = Table.RenameColumns(Data, {{"FinancialYear", "FinancialYearNumber"}}),
+				    Month = Table.AddColumn(Renamed, "Month", each Date.ToText([PeriodStart], "MMM yyyy", "en-GB"), type text),
+				    MonthName = Table.AddColumn(Month, "Month name", each Date.ToText([PeriodStart], "MMM", "en-GB"), type text),
+				    Year = Table.AddColumn(MonthName, "Financial year", each "FY" & Text.From([FinancialYearNumber]), type text)
+				in
+				    Year

@@ -1,0 +1,41 @@
+/// Lines of the profit and loss statement. Each line adds up a range of statement sections, so no parent account is stored or counted twice.
+table StatementLine
+
+	column LineOrder
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: LineOrder
+
+	column Line
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Line
+		sortByColumn: LineOrder
+
+	column FromSection
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: FromSection
+
+	column ToSection
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: ToSection
+
+	partition StatementLine = m
+		mode: import
+		source =
+				#table(
+				    type table [LineOrder = Int64.Type, Line = text, FromSection = Int64.Type, ToSection = Int64.Type],
+				    {
+				        {1, "Gross sales", 1, 1}, {2, "Returns and discounts", 2, 2}, {3, "Net revenue", 1, 2},
+				        {4, "Cost of sales", 3, 3}, {5, "Gross profit", 1, 3}, {6, "Operating expenses", 4, 4},
+				        {7, "Operating profit", 1, 4}, {8, "Other income and expense", 5, 5}, {9, "Taxes", 6, 6}, {10, "Net income", 1, 6}
+				    })

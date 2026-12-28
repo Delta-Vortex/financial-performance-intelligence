@@ -1,0 +1,5 @@
+Organisation,Currency,AmountsTested,AssumedRate,BestRate,BestScore,NextBestRate,NextBestScore
+Canada,CAD,2161,0.6600,0.6600,0.9950,0.8800,0.1530
+France,EUR,2835,0.9400,0.9400,0.9960,0.9300,0.1320
+Germany,EUR,1383,0.9400,0.9400,0.9940,0.9500,0.2970
+Australia,AUD,739,0.5700,0.5700,0.9980,0.7600,0.1180

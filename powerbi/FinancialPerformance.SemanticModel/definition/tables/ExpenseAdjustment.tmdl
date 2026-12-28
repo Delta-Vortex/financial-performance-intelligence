@@ -1,0 +1,26 @@
+/// Points added to the expense growth of every projection.
+table ExpenseAdjustment
+
+	column Value
+		dataType: double
+		isKey
+		isHidden
+		formatString: 0.0%
+		summarizeBy: none
+		sourceColumn: Value
+
+	column 'Extra expense growth'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Extra expense growth
+		sortByColumn: Value
+
+	partition ExpenseAdjustment = m
+		mode: import
+		source =
+				let
+				    Values = {-0.10, -0.075, -0.05, -0.025, 0, 0.025, 0.05, 0.075, 0.10},
+				    Source = Table.FromColumns({Values}, type table [Value = number]),
+				    Label = Table.AddColumn(Source, "Extra expense growth", each (if [Value] > 0 then "+" else "") & Number.ToText([Value] * 100, "0.0", "en-GB") & " points", type text)
+				in
+				    Label

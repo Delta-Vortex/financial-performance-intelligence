@@ -1,0 +1,54 @@
+/// Budget year under three currency treatments, calculated in SQL.
+table CurrencySensitivity
+
+	column Treatment
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Treatment
+
+	column 'Actual profit'
+		dataType: double
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Actual profit
+
+	column 'Budget profit'
+		dataType: double
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Budget profit
+
+	column 'Revenue variance'
+		dataType: double
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Revenue variance
+
+	column 'Expense variance'
+		dataType: double
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Expense variance
+
+	column 'Profit variance'
+		dataType: double
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Profit variance
+
+	column 'Profit variance %'
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		sourceColumn: Profit variance %
+
+	partition CurrencySensitivity = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, SqlDatabase),
+				    Data = Source{[Schema = "fin", Item = "vw_CurrencySensitivity"]}[Data],
+				    Renamed = Table.RenameColumns(Data, {{"ActualProfit", "Actual profit"}, {"BudgetProfit", "Budget profit"}, {"RevenueVariance", "Revenue variance"}, {"ExpenseVariance", "Expense variance"}, {"ProfitVariance", "Profit variance"}, {"ProfitVariancePct", "Profit variance %"}}),
+				    Columns = Table.SelectColumns(Renamed, {"Treatment", "Actual profit", "Budget profit", "Revenue variance", "Expense variance", "Profit variance", "Profit variance %"})
+				in
+				    Columns

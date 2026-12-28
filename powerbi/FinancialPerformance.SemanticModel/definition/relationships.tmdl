@@ -1,0 +1,15 @@
+relationship Fact_DimPeriod
+	fromColumn: FactFinance.PeriodKey
+	toColumn: DimPeriod.PeriodKey
+
+relationship Fact_DimOrganization
+	fromColumn: FactFinance.OrganizationKey
+	toColumn: DimOrganization.OrganizationKey
+
+relationship Fact_DimDepartment
+	fromColumn: FactFinance.DepartmentKey
+	toColumn: DimDepartment.DepartmentKey
+
+relationship Fact_DimAccount
+	fromColumn: FactFinance.AccountKey
+	toColumn: DimAccount.AccountKey

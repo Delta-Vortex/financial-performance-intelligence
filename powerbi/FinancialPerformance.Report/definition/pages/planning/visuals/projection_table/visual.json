@@ -1,0 +1,260 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "projection_table",
+  "position": {
+    "x": 24,
+    "y": 430,
+    "z": 12000,
+    "height": 136,
+    "width": 740,
+    "tabOrder": 12000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProjectionAssumption"
+                    }
+                  },
+                  "Property": "Projection"
+                }
+              },
+              "queryRef": "ProjectionAssumption.Projection",
+              "nativeQueryRef": "Projection",
+              "displayName": "Case"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Projected Revenue Growth"
+                }
+              },
+              "queryRef": "_Measures.Projected Revenue Growth",
+              "nativeQueryRef": "Projected Revenue Growth",
+              "displayName": "Revenue growth"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Projected Margin Change"
+                }
+              },
+              "queryRef": "_Measures.Projected Margin Change",
+              "nativeQueryRef": "Projected Margin Change",
+              "displayName": "GM change"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Projected Expense Growth"
+                }
+              },
+              "queryRef": "_Measures.Projected Expense Growth",
+              "nativeQueryRef": "Projected Expense Growth",
+              "displayName": "Expense growth"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Projected Revenue"
+                }
+              },
+              "queryRef": "_Measures.Projected Revenue",
+              "nativeQueryRef": "Projected Revenue",
+              "displayName": "Revenue"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Projected Expenses"
+                }
+              },
+              "queryRef": "_Measures.Projected Expenses",
+              "nativeQueryRef": "Projected Expenses",
+              "displayName": "Expenses"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Projected Operating Profit"
+                }
+              },
+              "queryRef": "_Measures.Projected Operating Profit",
+              "nativeQueryRef": "Projected Operating Profit",
+              "displayName": "Op. profit"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Projected Operating Margin"
+                }
+              },
+              "queryRef": "_Measures.Projected Operating Margin",
+              "nativeQueryRef": "Projected Operating Margin",
+              "displayName": "Op. margin"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Projected Profit Change"
+                }
+              },
+              "queryRef": "_Measures.Projected Profit Change",
+              "nativeQueryRef": "Projected Profit Change",
+              "displayName": "vs FY2013"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ProjectionAssumption"
+                  }
+                },
+                "Property": "Projection"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'FY2014 projections and their assumptions (GM = gross margin)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'FY2014 projections and their assumptions (GM = gross margin)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,25 @@
+/// Departments. Corporate is the parent of the others and also carries its own postings.
+table DimDepartment
+
+	column DepartmentKey
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: DepartmentKey
+
+	column Department
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Department
+
+	partition DimDepartment = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, SqlDatabase),
+				    Data = Source{[Schema = "fin", Item = "DimDepartment"]}[Data],
+				    Renamed = Table.RenameColumns(Data, {{"DepartmentName", "Department"}})
+				in
+				    Renamed
